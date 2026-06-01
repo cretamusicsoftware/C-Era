@@ -1,31 +1,24 @@
 #include <iostream>
 
-// jumps out of the loop when i is equal to 4: - BREAK
+int main() {
+    
+    std::cout << "--- Testing CONTINUE (Skipping 13) ---" << std::endl;
+    for (int i = 1; i <= 20; i++) {
+        if (i == 13) {
+            continue; // Skip 13 and go to 14
+        }
+        std::cout << i << " ";
+    }
 
-int main(){
+    std::cout << "\n\n--- Testing BREAK (Stopping at 13) ---" << std::endl;
+    for (int i = 1; i <= 20; i++) {
+        if (i == 13) {
+            break; // Stop the loop entirely
+        }
+        std::cout << i << " ";
+    }
 
+    std::cout << "\nLoop terminated." << std::endl;
 
-for (int i = 0; i < 10; i++) {
-  if (i == 4) {
-    break;
-  }
-  std::cout << i << "\n";
-}
-
-
-/* 
-
-// skips number 4
-
-
-for (int i = 0; i < 10; i++) {
-  if (i == 4) {
-    continue;
-  }
-  cout << i << "\n";
-}
-
- */
-
-
+    return 0;
 }

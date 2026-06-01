@@ -2,24 +2,35 @@
 #include <string>
 
 int main() {
-    // 1. Determine the size
-    const int SIZE = 5;
-    std::string foods[SIZE];
+    const int MAX_SIZE = 5;
+    std::string foods[MAX_SIZE];
+    int size = sizeof(foods)
+     / sizeof(std::string);
+    
+    std::string temp; // Temporary container to store input before validation
 
-    std::cout << "Enter your " << SIZE << " favorite foods:\n";
+    // 1. Data Entry Loop
+    for (int i = 0; i < size; i++) {
+        std::cout << "Enter a food you like or 'q' to quit (#" << i + 1 << "): ";
+        std::getline(std::cin, temp);
 
-    // 2. Use a loop to fill the array
-    for (int i = 0; i < SIZE; i++) {
-        std::cout << "Food #" << i + 1 << ": ";
-        
-        // Use std::cin for single words, or std::getline for phrases
-        std::cin >> foods[i]; 
+        // Check for sentinel value to exit early
+        if (temp == "q" || temp == "Q") {
+            break;
+        } else {
+            foods[i] = temp; // Only pass clean data to the array
+        }
     }
 
-    // 3. Display the results to verify
-    std::cout << "\nYour 🌭 menu is:\n";
-    for (int i = 0; i < SIZE; i++) {
-        std::cout << "- " << foods[i] << std::endl;
+    std::cout << "\nYou like the following food:\n";
+
+    // 2. Clean Data Printing Loop
+    // Iterates through the array and terminates or skips if an element is empty
+    for (int i = 0; i < size; i++) {
+        if (!foods[i].empty()) {
+            std::cout << "- " 
+            << foods[i] << "\n";
+        }
     }
 
     return 0;

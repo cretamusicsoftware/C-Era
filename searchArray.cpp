@@ -1,25 +1,37 @@
 #include <iostream>
+#include <string>
 
-int linearSearch(int arr[], int size, int target) {
-    for (int i = 0; i < size; i++) {
-        if (arr[i] == target) {
-            return i; // Found! Return the index
-        }
-    }
-    return -1; // Not found
-}
+// Function Declaration
+int searchArray(std::string array[], 
+int size, std::string element);
 
 int main() {
-    int myNumbers[] = {10, 50, 30, 70, 80, 60, 20, 90};
-    int size = sizeof(myNumbers) / sizeof(myNumbers[0]);
-    int target = 30;
+    std::string foods[] = {"pizza", "hamburger", "hot dog"};
+    int size = sizeof(foods) / sizeof(std::string);
+    
+    std::string myFood;
+    
+    std::cout << "Enter food to search for: ";
+    // Using getline to allow for multi-word inputs like "hot dog"
+    std::getline(std::cin, myFood); 
 
-    int result = linearSearch(myNumbers, size, target);
+    int index = searchArray(foods, size, myFood);
 
-    if (result != -1)
-        std::cout << "Element found at index: " << result << std::endl;
-    else
-        std::cout << "Element not found." << std::endl;
+    if (index != -1) {
+        std::cout << myFood << " is at index " << index << ".\n";
+    } else {
+        std::cout << myFood << " is not in the array.\n";
+    }
 
     return 0;
+}
+// Function Definition
+int searchArray(std::string array[], 
+int size, std::string element) {
+    for (int i = 0; i < size; i++) {
+        if (array[i] == element) {
+            return i; // Target found, return the index
+        }
+    }
+    return -1; // Sentinel value indicating "Not Found"
 }

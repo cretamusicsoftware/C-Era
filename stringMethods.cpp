@@ -1,80 +1,33 @@
 #include <iostream>
 #include <string>
 
+int main() {
+    std::string name;
+    std::cout << "Enter your name: ";
+    std::getline(std::cin, name);
 
-int main(){
-    // Creating and Initializing Strings
-
-    std::string name = "Creta";
-    std::string empty;
-    std::string repeated(5, 'A'); // "AAAAA"
-
-    // Length and Size
-    std::string text = "Hello World";
-
-    // Both do the same thing
-    text.length();
-    text.size();
-
-
-    //Accessing Characters
-
-    std::string word = "C++";
-
-    // Safe access (throws exception if out of range)
-    char c1 = word.at(0);
-
-    // Fast access (no bounds checking)
-    char c2 = word[1];
-
-
-
-    // Appending Strings
-    std::string first = "Hello";
-    std::string second = "World";
-
-    first.append(" ");
-    first.append(second);
-
-    // OR
-    first += "!";
-
-    // Inserting Text
-    std::string message = "Hello World";
-
-    // Insert text at index 5
-    message.insert(5, ", C++");
-
-
-
-
-
-    //Removing Characters
-    std::string data = "RemoveMe";
-
-    // Remove 2 characters starting from index 6
-    data.erase(6, 2);
-
-
-    //Removing the last character
-    std::string value = "Test!";
-    value.pop_back(); // Removes last character
-
-    //Finding Substrings
-
-
-    std::string sentence = "C++ is powerful";
-
-    // Find position of substring
-    size_t pos = sentence.find("powerful");
-
-    if (pos != std::string::npos)
-    {
-        // Substring was found
+    // 1. Validation
+    if (name.empty()) {
+        std::cout << "Input was empty!" << std::endl;
+    } else if (name.length() > 20) {
+        std::cout << "Name is too long." << std::endl;
     }
-    
 
+    // 2. Access and Modification
+    std::cout << "First initial: " << name.at(0) << std::endl;
+    name.append("_dev");
+    name.insert(0, "#");
     
-    
+    // 3. Searching
+    int spaceIndex = name.find(' ');
+    if (spaceIndex != std::string::npos) {
+        std::cout << "First space found at index: " << spaceIndex << std::endl;
+    }
 
+    // 4. Cleanup
+    name.erase(0, 1); // Removes the '#' we inserted
+    std::cout << "Final string: " << name << std::endl;
+    name.clear();    // Wipes the string
+
+    return 0;
 }

@@ -2,23 +2,19 @@
 
 int main()
 {   
-
-
-
     /* 
     
-int time = 20;
-if (time < 18) {
-  cout << "Good day.";
+int grade = 75;
+if (grade > 50) {
+  cout << "You pass.";
 } else {
-  cout << "Good evening.";
-}
-    
-    
+  cout << "You Fail.";
+}  
      */
     
-int time = 20;
-std::string result = (time < 18) ? "Good day." : "Good evening.";
+int grade = 75;
+std::string result = 
+(grade > 50) ? "You pass." : "You Fail.";
 std::cout << result;
     return 0;
 }

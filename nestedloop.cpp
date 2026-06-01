@@ -1,15 +1,26 @@
 #include <iostream>
-using namespace std;
 
 int main() {
-  // Outer loop
-  for (int i = 1; i <= 2; ++i) {
-    cout << "Outer: " << i << "\n";  // Executes 2 times
-    
-    // Inner loop
-    for (int j = 1; j <= 3; ++j) {
-      cout << " Inner: " << j << "\n";  // Executes 6 times (2 * 3)
+    int rows, columns;
+    char symbol;
+
+    std::cout << "How many rows?: ";
+    std::cin >> rows;
+    std::cout << "How many columns?: ";
+    std::cin >> columns;
+    std::cout << "Enter a symbol to use: ";
+    std::cin >> symbol;
+
+    // Outer loop handles the vertical axis (rows)
+    for (int i = 1; i <= rows; i++) {
+        
+        // Inner loop handles the horizontal axis (columns)
+        for (int j = 1; j <= columns; j++) {
+            std::cout << symbol; // Print symbols side-by-side
+        }
+        
+        std::cout << "\n"; // Move to the next line after completing a row
     }
-  }
-  return 0;
+
+    return 0;
 }

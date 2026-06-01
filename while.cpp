@@ -1,17 +1,16 @@
 #include <iostream>
+#include <string>
 
-/* 
+int main() {
+    std::string name;
 
-while (condition) {
-  // code block to be executed
-}
- */
-int main(){
+    // The loop repeats as long as the name is empty
+    while (name.empty()) {
+        std::cout << "Enter your name: ";
+        std::getline(std::cin, name);
+    }
 
-int i = 0;
-while (i < 5) {
-  std::cout << i << "\n";
-  i++;
-}
+    std::cout << "Hello " << name << "!" << std::endl;
+
     return 0;
 }

@@ -1,24 +1,35 @@
 #include <iostream>
-#include <cmath>
-int main(){
-    /* Max and min */
+#include <cmath>    // Required for pow, sqrt, abs, round, ceil, floor
+using namespace std;
 
+int main() {
 
-    int x = 5;
-    int y = 7;
-    int z;
-    int s;
+    // --- max() and min() ---
+    int a = 10, b = 20;
+    cout << "max(" << a << ", " << b << ") = " << max(a, b) << endl;
+    cout << "min(" << a << ", " << b << ") = " << min(a, b) << endl;
 
+    // Example: clamping a value (like audio signal limiting)
+    int signal = 120;
+    int clamped = max(0, min(signal, 100)); // keeps value between 0 and 100
+    cout << "Clamped signal = " << clamped << endl;
 
-    z = std::max(x, y); // find the highest value of x and y:
-    s = std::min(x,y); // used to find the lowest value of x and y:
+    // --- pow() and sqrt() ---
+    cout << "pow(2, 3) = " << pow(2, 3) << endl;   // 2^3
+    cout << "pow(2, 4) = " << pow(2, 4) << endl;   // 2^4
 
+    cout << "sqrt(9) = " << sqrt(9) << endl;       // square root
 
-    /* CMATH LIB */
-    std::cout << sqrt(64);
-    std::cout << round(2.6);
-    std::cout << log(2);
+    // --- abs() ---
+    int negative = -15;
+    cout << "abs(" << negative << ") = " << abs(negative) << endl;
 
+    // --- round(), ceil(), floor() ---
+    double num = 4.6;
 
+    cout << "round(" << num << ") = " << round(num) << endl; // nearest integer
+    cout << "ceil(" << num << ") = " << ceil(num) << endl;   // always up
+    cout << "floor(" << num << ") = " << floor(num) << endl; // always down
 
+    return 0;
 }

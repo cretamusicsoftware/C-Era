@@ -1,24 +1,26 @@
 #include <iostream>
-#include <algorithm> // Required for std::fill
+#include <algorithm> // Required for the fill() function
+#include <string>
 
 int main() {
-    const int SIZE = 10;
-    int myNumbers[SIZE];
+    // Using 99 so it divides evenly by 3
+    const int SIZE = 99; 
+    std::string foods[SIZE];
 
-    // Fill the entire array with the number 42
-    std::fill(myNumbers, myNumbers + SIZE, 42);
+    // 1. Fill the First Third
+    std::fill(foods, foods + (SIZE / 3), "Pizza");
 
-    std::cout << "Array after fill: ";
-    for(int n : myNumbers) {
-        std::cout << n << " ";
-    }
+    // 2. Fill the Second Third
+    // Start at the 33rd element, end at the 66th
+    std::fill(foods + (SIZE / 3), foods + (SIZE / 3) * 2, "Hamburger");
 
-    // Fill only the first half with 0
-    std::fill(myNumbers, myNumbers + (SIZE / 2), 0);
+    // 3. Fill the Final Third
+    // Start at the 66th element, end at the absolute size (99)
+    std::fill(foods + (SIZE / 3) * 2, foods + SIZE, "Hot Dog");
 
-    std::cout << "\nPartial fill:     ";
-    for(int n : myNumbers) {
-        std::cout << n << " ";
+    // Display the results
+    for (std::string food : foods) {
+        std::cout << food << "\n";
     }
 
     return 0;

@@ -16,6 +16,7 @@ switch(expression) {
 int main(){
 
 int day = 4;
+
 switch (day) {
   case 1:
     std::cout << "Monday";

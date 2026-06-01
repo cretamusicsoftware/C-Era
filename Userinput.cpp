@@ -2,8 +2,9 @@
 
 
 int main(){
-int x; 
-std::cout << "Type a number: "; // Type a number and press enter
-std::cin >> x; // Get user input from the keyboard
-std::cout << "Your number is: " << x; // Display the input value
+std::string name; 
+std::cout << "Type a name: "; // Type a name and press enter
+std::cin >> name; // Get user input from the keyboard
+std::cout << "Your name is: " << name; // Display the input value
+
 }

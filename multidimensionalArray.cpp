@@ -2,22 +2,29 @@
 #include <string>
 
 int main() {
-    // Declaring and initializing a 2D array
-    std::string garage[3][3] = {
-        {"Mustang", "Escape", "F-150"},
-        {"Corvette", "Equinox", "Silverado"},
-        {"Challenger", "Durango", "Ram"}
+    // Initialize a 2D array: 3 rows, 3 columns
+    // The row size can be omitted if initialized immediately, but column size is required.
+    std::string cars[][3] = {
+        {"Mustang", "Escape", "F-150"},         // Row 0: Ford
+        {"Corvette", "Equinox", "Silverado"},   // Row 1: Chevrolet
+        {"Challenger", "Durango", "Ram 1500"}   // Row 2: Dodge
     };
 
-    // Changing an element (Row 1, Column 0)
-    garage[1][0] = "Camaro";
+    // Dynamically calculate rows and columns
+    int rows = sizeof(cars) / sizeof(cars[0]);
+    int columns = sizeof(cars[0]) 
+    / sizeof(cars[0][0]);
 
-    // Nested loops to print the grid
-    for (int i = 0; i < 3; i++) { // Outer loop (Rows)
-        for (int j = 0; j < 3; j++) { // Inner loop (Columns)
-            std::cout << garage[i][j] << " | ";
+    // Outer loop iterates over the rows
+    for (int i = 0; i < rows; i++) {
+        
+        // Inner loop iterates over the columns
+        for (int j = 0; j < columns; j++) {
+            std::cout << cars[i][j] << " ";
         }
-        std::cout << "\n--------------------------\n";
+        
+        // Print a new line after each row is complete to maintain the grid shape
+        std::cout << "\n";
     }
 
     return 0;

@@ -1,21 +1,23 @@
 #include <iostream>
+#include <string>
 
-/* 
+int main() {
+    // String Example
+    std::string students[] = 
+    {"Spongebob", "Patrick", "Squidward", "Sandy"};
 
-for (type variableName : arrayName) {
-  // code block to be executed
-}
+    std::cout << "Student List:\n";
+    for (std::string student : students) {
+        std::cout << student << "\n"; // 'student' is the current element
+    }
 
- */
-int main()
-{
-     // Create an array of integers
-  int Numbers[5] = {10, 20, 30, 40, 50};
-  
-  // Loop through integers
-  for (int num : Numbers) {
-    std::cout << num << "\n";
-  }
+    // Integer Example
+    int grades[] = {65, 72, 81, 93};
+
+    std::cout << "\nGrade List:\n";
+    for (int grade : grades) {
+        std::cout << grade << " ";
+    }
 
     return 0;
 }
